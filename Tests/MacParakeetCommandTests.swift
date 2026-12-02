@@ -54,6 +54,30 @@ final class MacParakeetCommandTests: XCTestCase {
         XCTAssertEqual(Array(command.arguments.suffix(2)), ["--parakeet-model", "unified"])
     }
 
+    func testSpeakerDetectionIsOnByDefaultAndCanBeTurnedOff() {
+        func flag(_ speakerDetection: Bool?) -> String? {
+            let command = speakerDetection.map {
+                MacParakeetCommand.make(
+                    cliURL: cli, files: [input], outputDirectory: output,
+                    model: .v2, performance: .fullSpeed, speakerDetection: $0
+                )
+            } ?? MacParakeetCommand.make(
+                cliURL: cli, files: [input], outputDirectory: output,
+                model: .v2, performance: .fullSpeed
+            )
+            guard let index = command.arguments.firstIndex(of: "--speaker-detection") else { return nil }
+            return command.arguments[index + 1]
+        }
+        XCTAssertEqual(flag(nil), "on")
+        XCTAssertEqual(flag(true), "on")
+        XCTAssertEqual(flag(false), "off")
+    }
+
+    @MainActor
+    func testNewStoreDetectsSpeakers() {
+        XCTAssertTrue(TranscriptionStore().speakerDetection)
+    }
+
     func testEfficiencyUsesTaskPolicyWithoutShellQuoting() {
         let command = MacParakeetCommand.make(
             cliURL: cli,

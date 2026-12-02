@@ -6,6 +6,7 @@ final class TranscriptionStore: ObservableObject {
     @Published var files: [URL] = []
     @Published var model: TranscriptionModel = .default
     @Published var performance: PerformanceMode = .fullSpeed
+    @Published var speakerDetection = true
     @Published var outputDirectory: URL
     @Published private(set) var isRunning = false
     @Published private(set) var progress = 0.0
@@ -111,6 +112,7 @@ final class TranscriptionStore: ObservableObject {
         let queuedFiles = files
         let selectedModel = model
         let selectedPerformance = performance
+        let detectSpeakers = speakerDetection
         let destination = outputDirectory
 
         transcriptionTask = Task { [self] in
@@ -120,6 +122,7 @@ final class TranscriptionStore: ObservableObject {
                     outputDirectory: destination,
                     model: selectedModel,
                     performance: selectedPerformance,
+                    speakerDetection: detectSpeakers,
                     onProgress: { [weak self] value in
                         Task { @MainActor in
                             guard let self, self.isRunning else { return }
