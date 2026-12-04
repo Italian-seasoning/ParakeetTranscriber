@@ -9,7 +9,8 @@ struct MacParakeetCommand: Equatable {
         files: [URL],
         outputDirectory: URL,
         model: TranscriptionModel,
-        performance: PerformanceMode
+        performance: PerformanceMode,
+        speakerDetection: Bool = true
     ) -> Self {
         var arguments = [
             "transcribe"
@@ -17,7 +18,7 @@ struct MacParakeetCommand: Equatable {
             "--output-dir", outputDirectory.path,
             "--format", "srt",
             "--no-history",
-            "--speaker-detection", "off"
+            "--speaker-detection", speakerDetection ? "on" : "off"
         ] + modelArguments(for: model)
 
         if performance == .efficiency {
@@ -157,6 +158,7 @@ final class MacParakeetService: @unchecked Sendable {
         outputDirectory: URL,
         model: TranscriptionModel,
         performance: PerformanceMode,
+        speakerDetection: Bool = true,
         onProgress: @escaping @Sendable (Double) -> Void = { _ in }
     ) async throws -> [URL] {
         let cliURL = try locateCLI()
@@ -169,7 +171,8 @@ final class MacParakeetService: @unchecked Sendable {
             files: files,
             outputDirectory: outputDirectory,
             model: model,
-            performance: performance
+            performance: performance,
+            speakerDetection: speakerDetection
         )
         let task = Process()
         let pipe = Pipe()

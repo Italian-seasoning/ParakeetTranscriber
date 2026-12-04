@@ -136,6 +136,29 @@ struct ContentView: View {
             }
             .frame(width: 230)
             .help(store.performance.detail)
+            optionPanel {
+                HStack(spacing: 6) {
+                    Text("Speakers")
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    Image(systemName: store.speakerDetection ? "person.2.fill" : "person.2.slash")
+                        .foregroundStyle(store.speakerDetection ? ParakeetPalette.yellow : Color.secondary)
+                }
+                .font(.system(size: 11, design: .monospaced))
+                Toggle(isOn: $store.speakerDetection) {
+                    Text("Detect speakers")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                // Matches the slider row in the other panels so the headers line up.
+                Color.clear.frame(height: 12)
+                Text(store.speakerDetection ? "Labels each line · Slower" : "One voice · Faster")
+                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                    .foregroundStyle(.secondary.opacity(0.8))
+            }
+            .frame(width: 200)
+            .help("Label who is speaking in the transcript (Speaker 1, Speaker 2, …). Runs on device.")
         }
         .disabled(store.isRunning)
         .padding(.horizontal, Space.margin)
