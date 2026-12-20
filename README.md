@@ -20,7 +20,7 @@ brew install --cask italian-seasoning/tap/parakeet-transcriber
 
 Homebrew also installs [MacParakeet CLI](https://github.com/moona3k/homebrew-tap), the on-device transcription engine.
 
-Current preview: **1.2**. [Download the ZIP](https://github.com/Italian-seasoning/ParakeetTranscriber/releases/download/v1.2/Parakeet-Transcriber-1.2.zip).
+Current preview: **1.4**. [Download the ZIP](https://github.com/Italian-seasoning/ParakeetTranscriber/releases/download/v1.4/Parakeet-Transcriber-1.4.zip).
 
 Requires macOS 13 or newer on Apple silicon.
 
